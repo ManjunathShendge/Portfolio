@@ -127,23 +127,54 @@ const Portfolio = () => {
       <section className="hero-section">
         <div className="hero-content">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2 }}
+            initial={{ opacity: 0, x: -100 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
             className="hero-text"
           >
-            <h1 className="display-huge glowing-text">Manjunath Shandage</h1>
+            <motion.h1 
+              className="display-huge glowing-text"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, delay: 0.2 }}
+            >
+              Manjunath Shandage
+            </motion.h1>
             <div className="typing-container">
               <span className="body-large typing-text">{currentText}</span>
               <span className="cursor">|</span>
             </div>
+            <motion.p
+              className="body-medium hero-description"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1 }}
+            >
+              Crafting digital experiences that blend creativity with cutting-edge technology
+            </motion.p>
+            <motion.div
+              className="hero-cta"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.2 }}
+            >
+              <Button className="btn-primary hero-button" size="lg">
+                <Zap className="w-5 h-5 mr-2" />
+                Let's Build Something Amazing
+              </Button>
+            </motion.div>
           </motion.div>
         </div>
-        <div className="hero-3d">
+        <motion.div 
+          className="hero-3d"
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.2, delay: 0.5 }}
+        >
           <div className="spline-container">
             <Spline scene="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode" />
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* About Section */}

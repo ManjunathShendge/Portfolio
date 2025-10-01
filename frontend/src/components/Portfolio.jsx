@@ -367,23 +367,73 @@ const Portfolio = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="display-large section-title">Featured Projects</h2>
+            <motion.h2 
+              className="display-large section-title"
+              initial={{ opacity: 0, x: -100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              Featured Projects
+            </motion.h2>
+            
+            <motion.p 
+              className="body-large section-subtitle"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              Transforming ideas into digital reality through innovation and code
+            </motion.p>
+            
             <div className="projects-grid">
               {mockData.projects.map((project, index) => (
                 <motion.div
                   key={project.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                  initial={{ 
+                    opacity: 0, 
+                    x: index % 2 === 0 ? -100 : 100,
+                    y: 50 
+                  }}
+                  whileInView={{ 
+                    opacity: 1, 
+                    x: 0,
+                    y: 0 
+                  }}
+                  transition={{ 
+                    duration: 0.8, 
+                    delay: index * 0.15,
+                    ease: "easeOut"
+                  }}
                   viewport={{ once: true }}
-                  whileHover={{ y: -10, scale: 1.02 }}
+                  whileHover={{ 
+                    y: -15, 
+                    scale: 1.03,
+                    rotateX: 5,
+                    rotateY: index % 2 === 0 ? 5 : -5
+                  }}
                   className="project-card"
                   onClick={() => setSelectedProject(project)}
                 >
                   <Card className="project-card-content">
-                    <div className="project-image">
+                    <motion.div 
+                      className="project-image"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.4 }}
+                    >
                       <img src={project.image} alt={project.title} />
-                    </div>
+                      <div className="project-overlay">
+                        <motion.div
+                          className="overlay-content"
+                          initial={{ opacity: 0 }}
+                          whileHover={{ opacity: 1 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <ExternalLink className="w-8 h-8" />
+                        </motion.div>
+                      </div>
+                    </motion.div>
                     <CardHeader>
                       <CardTitle className="heading-2">{project.title}</CardTitle>
                       <CardDescription className="body-medium">{project.description}</CardDescription>
@@ -391,7 +441,15 @@ const Portfolio = () => {
                     <CardContent>
                       <div className="tech-badges">
                         {project.technologies.map((tech, techIndex) => (
-                          <Badge key={techIndex} className="tech-badge">{tech}</Badge>
+                          <motion.div
+                            key={techIndex}
+                            initial={{ opacity: 0, scale: 0 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.3, delay: 0.5 + techIndex * 0.1 }}
+                            viewport={{ once: true }}
+                          >
+                            <Badge className="tech-badge">{tech}</Badge>
+                          </motion.div>
                         ))}
                       </div>
                       <div className="project-links">

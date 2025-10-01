@@ -186,28 +186,171 @@ const Portfolio = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="display-large section-title">About Me</h2>
-            <div className="about-grid">
+            <motion.h2 
+              className="display-large section-title"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              About Me
+            </motion.h2>
+            
+            <div className="about-enhanced-grid">
+              {/* Main Bio Card with 3D Effect */}
               <motion.div
-                className="about-card"
-                whileHover={{ rotateY: 180 }}
-                transition={{ duration: 0.8 }}
+                className="about-main-card"
+                initial={{ opacity: 0, x: -100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1, delay: 0.2 }}
+                viewport={{ once: true }}
               >
-                <div className="card-face card-front">
-                  <h3 className="heading-1">Full Stack Developer</h3>
-                  <p className="body-medium">Passionate about creating innovative digital solutions</p>
-                </div>
-                <div className="card-face card-back">
-                  <div className="bio-content">
-                    <p className="body-medium">{mockData.bio}</p>
-                    <div className="tech-grid">
-                      {mockData.skills.map((skill, index) => (
-                        <Badge key={index} variant="outline" className="skill-badge">
-                          {skill}
-                        </Badge>
-                      ))}
+                <div className="about-content">
+                  <motion.div
+                    className="about-avatar"
+                    whileHover={{ scale: 1.1, rotateY: 15 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <div className="avatar-glow"></div>
+                    <div className="avatar-placeholder">
+                      <Code className="w-12 h-12" />
                     </div>
+                  </motion.div>
+                  
+                  <div className="about-text">
+                    <motion.h3 
+                      className="heading-1 about-name"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.4 }}
+                      viewport={{ once: true }}
+                    >
+                      Full Stack Developer & Digital Innovator
+                    </motion.h3>
+                    
+                    <motion.p 
+                      className="body-medium about-bio"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.6 }}
+                      viewport={{ once: true }}
+                    >
+                      {mockData.bio}
+                    </motion.p>
+                    
+                    <motion.div 
+                      className="about-stats"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.8 }}
+                      viewport={{ once: true }}
+                    >
+                      <div className="stat-item">
+                        <Award className="w-6 h-6" />
+                        <span className="stat-number">5+</span>
+                        <span className="stat-label">Years Experience</span>
+                      </div>
+                      <div className="stat-item">
+                        <Users className="w-6 h-6" />
+                        <span className="stat-number">50+</span>
+                        <span className="stat-label">Happy Clients</span>
+                      </div>
+                      <div className="stat-item">
+                        <Coffee className="w-6 h-6" />
+                        <span className="stat-number">∞</span>
+                        <span className="stat-label">Cups of Coffee</span>
+                      </div>
+                    </motion.div>
                   </div>
+                </div>
+              </motion.div>
+
+              {/* Interactive Skills Cards */}
+              <motion.div
+                className="about-skills-section"
+                initial={{ opacity: 0, x: 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1, delay: 0.4 }}
+                viewport={{ once: true }}
+              >
+                <h4 className="heading-2 skills-title">Tech Arsenal</h4>
+                <div className="skills-categories">
+                  {[
+                    { category: 'Frontend', skills: ['React', 'JavaScript', 'CSS3', 'HTML5'], icon: <Palette className="w-6 h-6" /> },
+                    { category: 'Backend', skills: ['Node.js', 'Python', 'PHP', 'Java'], icon: <Server className="w-6 h-6" /> },
+                    { category: 'Database', skills: ['SQL', 'Firebase', 'MongoDB'], icon: <Database className="w-6 h-6" /> },
+                    { category: 'Tools', skills: ['SEO', 'Digital Marketing', 'Git'], icon: <Globe className="w-6 h-6" /> }
+                  ].map((categoryData, index) => (
+                    <motion.div
+                      key={categoryData.category}
+                      className={`skill-category ${activeAboutCard === index ? 'active' : ''}`}
+                      initial={{ opacity: 0, y: 50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+                      whileHover={{ scale: 1.05, y: -5 }}
+                      viewport={{ once: true }}
+                      onMouseEnter={() => setActiveAboutCard(index)}
+                    >
+                      <div className="skill-category-header">
+                        {categoryData.icon}
+                        <h5 className="heading-3">{categoryData.category}</h5>
+                      </div>
+                      <div className="skill-category-items">
+                        {categoryData.skills.map((skill, skillIndex) => (
+                          <motion.div
+                            key={skill}
+                            className="skill-item"
+                            initial={{ opacity: 0, scale: 0 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.4, delay: 0.8 + skillIndex * 0.1 }}
+                            viewport={{ once: true }}
+                            whileHover={{ scale: 1.2, rotate: 5 }}
+                          >
+                            {skill}
+                          </motion.div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* 3D Mockups Section */}
+              <motion.div
+                className="about-mockups"
+                initial={{ opacity: 0, y: 100 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.6 }}
+                viewport={{ once: true }}
+              >
+                <h4 className="heading-2 mockups-title">Latest Work Showcase</h4>
+                <div className="mockups-grid">
+                  {[
+                    { type: 'Web App', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop', title: 'Dashboard UI' },
+                    { type: 'Mobile App', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop', title: 'Mobile Experience' },
+                    { type: 'E-commerce', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop', title: 'Shopping Platform' }
+                  ].map((mockup, index) => (
+                    <motion.div
+                      key={mockup.title}
+                      className="mockup-card"
+                      initial={{ opacity: 0, rotateY: -45 }}
+                      whileInView={{ opacity: 1, rotateY: 0 }}
+                      transition={{ duration: 0.8, delay: 0.8 + index * 0.2 }}
+                      whileHover={{ scale: 1.1, rotateY: 10, z: 50 }}
+                      viewport={{ once: true }}
+                    >
+                      <div className="mockup-image">
+                        <img src={mockup.image} alt={mockup.title} />
+                        <div className="mockup-overlay">
+                          <ExternalLink className="w-6 h-6" />
+                        </div>
+                      </div>
+                      <div className="mockup-info">
+                        <span className="mockup-type">{mockup.type}</span>
+                        <h6 className="mockup-title">{mockup.title}</h6>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </motion.div>
             </div>

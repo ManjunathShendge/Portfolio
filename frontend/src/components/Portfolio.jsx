@@ -7,7 +7,7 @@ import { Badge } from './ui/badge';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
-import { Github, Linkedin, Mail, ExternalLink, Code, Palette, Server, Database, Globe, Smartphone } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Code, Palette, Server, Database, Globe, Smartphone, Menu, X, Award, Users, Coffee, Zap } from 'lucide-react';
 import { mockData } from '../data/mock';
 
 const Portfolio = () => {

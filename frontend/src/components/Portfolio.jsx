@@ -85,12 +85,42 @@ const Portfolio = () => {
         >
           <span className="display-medium" style={{ color: 'var(--brand-primary)' }}>MS</span>
         </motion.div>
-        <nav className="dark-nav">
+        
+        {/* Desktop Navigation */}
+        <nav className="dark-nav desktop-nav">
           <a href="#about" className="dark-nav-link">About</a>
           <a href="#projects" className="dark-nav-link">Projects</a>
           <a href="#skills" className="dark-nav-link">Skills</a>
           <a href="#contact" className="dark-nav-link">Contact</a>
         </nav>
+
+        {/* Mobile Hamburger */}
+        <motion.button
+          className="hamburger-menu"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </motion.button>
+
+        {/* Mobile Navigation */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.nav
+              className="mobile-nav"
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ duration: 0.3 }}
+            >
+              <a href="#about" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>About</a>
+              <a href="#projects" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Projects</a>
+              <a href="#skills" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Skills</a>
+              <a href="#contact" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Contact</a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Hero Section */}

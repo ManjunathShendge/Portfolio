@@ -1026,8 +1026,12 @@ body {
     height: 70px;
   }
   
-  .dark-nav {
+  .desktop-nav {
     display: none;
+  }
+  
+  .hamburger-menu {
+    display: block;
   }
   
   .hero-section {
@@ -1051,9 +1055,23 @@ body {
     gap: 30px;
   }
   
-  .about-card {
-    width: 100%;
-    max-width: 400px;
+  .about-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+  
+  .about-stats {
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .skills-categories {
+    grid-template-columns: 1fr;
+  }
+  
+  .mockups-grid {
+    grid-template-columns: 1fr;
   }
   
   .spline-container {

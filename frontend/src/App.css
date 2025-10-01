@@ -646,6 +646,11 @@ body {
   overflow: hidden;
 }
 
+.project-image {
+  position: relative;
+  overflow: hidden;
+}
+
 .project-image img {
   width: 100%;
   height: 100%;
@@ -655,6 +660,28 @@ body {
 
 .project-card:hover .project-image img {
   transform: scale(1.05);
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 209, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  color: var(--bg-primary);
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.overlay-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tech-badges {

@@ -17,6 +17,8 @@ const Portfolio = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeAboutCard, setActiveAboutCard] = useState(0);
   const { toast } = useToast();
 
   const typingTexts = ['Full Stack Developer', 'UI/UX Enthusiast', 'Problem Solver', 'Code Architect'];

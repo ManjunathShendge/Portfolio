@@ -278,6 +278,31 @@ body {
   position: relative;
 }
 
+.hero-description {
+  margin-top: 20px;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+.hero-cta {
+  margin-top: 30px;
+}
+
+.hero-button {
+  font-size: 18px;
+  padding: 18px 36px;
+  background: var(--brand-primary);
+  color: var(--bg-primary);
+  border: none;
+  transition: all 0.4s ease;
+}
+
+.hero-button:hover {
+  background: var(--brand-active);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 255, 209, 0.4);
+}
+
 /* Section Padding */
 .section-padding {
   padding: 100px 7.6923%;
